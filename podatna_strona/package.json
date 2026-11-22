@@ -1,0 +1,10 @@
+{
+  "name": "oauth2-podatna-strona",
+  "version": "1.0.0",
+  "description": "Celowo podatna aplikacja OAuth2 - laboratorium CTF (4 zadania)",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "license": "MIT"
+}
