@@ -338,6 +338,7 @@ Content-Type: application/json
     authCodes.set(code, {
       username: 'admin', clientId: 'demo-client', redirectUri: `${BASE}/callback`,
       scope: 'profile admin', challenge: null, method: null, used: true, // juz raz wykorzystany
+      labTask4: true,
     });
     return layout('Zadanie 4', `${navBar()}
       <h1>Zadanie 4: Replay kodu autoryzacyjnego</h1>
@@ -499,7 +500,7 @@ const server = http.createServer(async (req, res) => {
 
     // PODATNOSC (Zadanie 4): brak kontroli jednorazowosci kodu.
     // Poprawny serwer powinien odrzucic kod, ktory ma used=true. Ten na to pozwala.
-    const wasReplay = rec.used === true;
+    const wasReplay = rec.labTask4 === true;
 
     // PODATNOSC (Zadanie 3): PKCE weryfikowane tylko, gdy w zadaniu jest code_verifier.
     // Jesli klient (tu: atakujacy) pominie code_verifier, serwer NIE sprawdza challenge.
